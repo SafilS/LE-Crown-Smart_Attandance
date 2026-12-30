@@ -1,0 +1,119 @@
+<script setup>
+import { ref } from 'vue';
+import { useRouter } from 'vue-router';
+import { Eye, EyeOff } from 'lucide-vue-next';
+import { BrandLogo, InstallBanner } from '@shared-ui';
+import { useAuthStore } from '../stores/auth.js';
+
+const router = useRouter();
+const auth = useAuthStore();
+
+const email = ref('');
+const password = ref('');
+const showPassword = ref(false);
+const busy = ref(false);
+const error = ref(auth.error || '');
+
+async function submit() {
+  if (!email.value.trim() || !email.value.includes('@')) {
+    error.value = 'Enter a valid email address.';
+    return;
+  }
+  error.value = '';
+  busy.value = true;
+  try {
+    await auth.login(email.value, password.value);
+    router.push('/');
+  } catch (e) {
+    error.value = e.message || 'That email or password didn’t match.';
+  } finally {
+    busy.value = false;
+  }
+}
+</script>
+
+<template>
+  <div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-canvas relative overflow-hidden safe-top safe-bottom">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[340px] rounded-full opacity-35 dark:opacity-25 blur-3xl"
+      style="background: radial-gradient(circle, var(--color-brand-500) 0%, transparent 68%)"
+    />
+
+    <div class="relative w-full max-w-[360px] space-y-8">
+      <div class="text-center space-y-4">
+        <div class="flex justify-center">
+          <BrandLogo size="lg" />
+        </div>
+        <div class="space-y-1.5">
+          <h1 class="text-[28px] font-semibold tracking-[-0.035em] text-ink leading-tight">
+            Good to see you.
+          </h1>
+          <p class="text-[14.5px] text-ink-2">
+            Sign in to Presenz Admin Console.
+          </p>
+        </div>
+      </div>
+
+      <form @submit.prevent="submit" novalidate class="card-surface p-6 sm:p-7 space-y-5">
+        <div class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="admin-email" class="block text-[12.5px] font-medium text-ink-2">
+              Email
+            </label>
+            <input
+              id="admin-email"
+              v-model="email"
+              type="email"
+              required
+              autofocus
+              autocomplete="username"
+              placeholder="admin@company.com"
+              class="input-lux"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="admin-password" class="block text-[12.5px] font-medium text-ink-2">
+              Password
+            </label>
+            <div class="relative">
+              <input
+                id="admin-password"
+                v-model="password"
+                :type="showPassword ? 'text' : 'password'"
+                required
+                autocomplete="current-password"
+                placeholder="Enter password"
+                class="input-lux pr-12"
+              />
+              <button
+                type="button"
+                @click="showPassword = !showPassword"
+                class="absolute inset-y-0 right-0 w-11 flex items-center justify-center text-ink-3 hover:text-ink transition"
+                :aria-label="showPassword ? 'Hide password' : 'Show password'"
+              >
+                <EyeOff v-if="showPassword" class="w-4 h-4" />
+                <Eye v-else class="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <p
+          v-if="error"
+          role="alert"
+          class="text-[13px] text-danger-700 bg-danger-50 rounded-xl px-3.5 py-2.5 text-center font-medium"
+        >
+          {{ error }}
+        </p>
+
+        <button type="submit" :disabled="busy" class="btn-obsidian w-full py-3.5 text-[15px] disabled:opacity-50">
+          {{ busy ? 'Signing in…' : 'Sign in' }}
+        </button>
+      </form>
+
+      <InstallBanner subtitle="One tap from your phone whenever you need it." />
+    </div>
+  </div>
+</template>
