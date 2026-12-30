@@ -5,7 +5,11 @@ export { useConfirm, confirmAction } from './composables/useConfirm.js';
 export {
   canInstall,
   isInstalled,
+  isIos,
   isIosSafari,
+  isIosOtherBrowser,
+  isAndroid,
+  isLocalDev,
   initPwaInstall,
   promptInstall,
 } from './composables/pwaInstall.js';

@@ -41,16 +41,16 @@ async function submit() {
     />
 
     <div class="relative w-full max-w-[360px] space-y-8">
-      <div class="text-center space-y-4">
+      <div class="text-center space-y-5">
         <div class="flex justify-center">
-          <BrandLogo size="lg" />
+          <BrandLogo size="lg" :show-wordmark="true" :stacked="true" subtitle="Admin Console" />
         </div>
         <div class="space-y-1.5">
-          <h1 class="text-[28px] font-semibold tracking-[-0.035em] text-ink leading-tight">
-            Good to see you.
+          <h1 class="text-[26px] font-semibold tracking-[-0.035em] text-ink leading-tight">
+            Welcome back.
           </h1>
-          <p class="text-[14.5px] text-ink-2">
-            Sign in to Presenz Admin Console.
+          <p class="text-[14px] text-ink-2">
+            Manage sites, staff &amp; attendance.
           </p>
         </div>
       </div>

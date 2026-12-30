@@ -93,7 +93,7 @@ const themeOptions = [
         Sign out
       </button>
 
-      <p class="text-[11.5px] text-ink-3 text-center pb-2">Presenz · v1.0</p>
+      <p class="text-[11.5px] text-ink-3 text-center pb-2">LE-Crown Interiors · v1.0</p>
     </main>
   </div>
 </template>

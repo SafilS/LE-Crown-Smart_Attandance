@@ -21,14 +21,14 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.png', 'icons/*.png'],
       manifest: {
-        name: 'Smart Attendance Admin',
-        short_name: 'Attendance Admin',
-        description: 'Employer control panel for Smart Attendance',
+        name: 'LE-Crown Interiors Admin',
+        short_name: 'LE-Crown Admin',
+        description: 'LE-Crown Interiors · Attendance Control Panel',
         start_url: '/',
         scope: '/',
         display: 'standalone',
         theme_color: '#111315',
-        background_color: '#F7F7F5',
+        background_color: '#111315',
         icons: [
           { src: '/icons/Icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: '/icons/Icon-512.png', sizes: '512x512', type: 'image/png' },

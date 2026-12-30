@@ -11,11 +11,13 @@ import {
   UserRound,
   WifiOff,
 } from 'lucide-vue-next';
-import { ConfirmSheet, ToastHost } from '@shared-ui';
+import { ConfirmSheet, ToastHost, isInstalled, isLocalDev } from '@shared-ui';
 import { useAuthStore } from './stores/auth.js';
 import { useAttendanceStore } from './stores/attendance.js';
 import { useSignOut } from './composables/useSignOut.js';
 import EnrollFaceView from './views/EnrollFaceView.vue';
+import InstallGateView from './components/InstallGateView.vue';
+import WelcomeSplash from './components/WelcomeSplash.vue';
 
 const route = useRoute();
 const auth = useAuthStore();
@@ -43,6 +45,8 @@ watch(
   { immediate: true },
 );
 
+const requiresInstall = computed(() => !isInstalled.value && !isLocalDev.value);
+
 const showBottomNav = computed(
   () =>
     route.meta.tab &&
@@ -68,7 +72,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-canvas text-ink flex flex-col">
+  <!-- Mandatory Installed-App Gate on production mobile/desktop browsers -->
+  <InstallGateView v-if="requiresInstall" />
+
+  <div v-else class="min-h-screen bg-canvas text-ink flex flex-col">
+    <WelcomeSplash />
+
     <!-- Offline Banner -->
     <div
       v-if="!isOnline"
