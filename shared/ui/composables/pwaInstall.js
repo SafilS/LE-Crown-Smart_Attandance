@@ -30,6 +30,18 @@ export function initPwaInstall() {
     canInstall.value = false;
     deferredPrompt = null;
   });
+
+  // Automatically reload once when a new service worker activates after a deploy
+  // so users never get stuck on a stale cached bundle or old API URL.
+  if ('serviceWorker' in navigator) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      window.location.reload();
+    });
+  }
 }
 
 export async function promptInstall() {

@@ -9,7 +9,7 @@ CREATE TABLE shifts (
   half_day_after_minutes  INT          NOT NULL DEFAULT 120,
   min_full_day_minutes    INT          NOT NULL DEFAULT 360,
   work_days               JSON         NOT NULL,            -- ISO weekdays [1..7]
-  created_at              DATETIME(3)  NOT NULL DEFAULT (UTC_TIMESTAMP(3))
+  created_at              DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE sites (
@@ -19,7 +19,7 @@ CREATE TABLE sites (
   lat            DOUBLE       NOT NULL,
   lng            DOUBLE       NOT NULL,
   radius_meters  DOUBLE       NOT NULL,
-  created_at     DATETIME(3)  NOT NULL DEFAULT (UTC_TIMESTAMP(3))
+  created_at     DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE users (
@@ -40,7 +40,7 @@ CREATE TABLE users (
   face_enrolled_at  DATETIME(3)  NULL,
   -- Bumped on password change; invalidates every token issued before.
   token_version     INT          NOT NULL DEFAULT 0,
-  created_at        DATETIME(3)  NOT NULL DEFAULT (UTC_TIMESTAMP(3)),
+  created_at        DATETIME(3)  NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
   UNIQUE KEY uq_users_email (email),
   CONSTRAINT fk_users_shift FOREIGN KEY (shift_id) REFERENCES shifts (id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

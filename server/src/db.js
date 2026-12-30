@@ -7,6 +7,7 @@ export function createPool(db) {
     connectionLimit: 10,
     // DATE / DATETIME come back as strings; every DATETIME column holds UTC.
     dateStrings: true,
+    timezone: 'Z',
     charset: 'utf8mb4',
   });
 }

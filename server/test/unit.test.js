@@ -5,6 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 
 import { isAllowedOrigin } from '../src/app.js';
+import { loadConfig } from '../src/config.js';
 import { createFileStore, isJpeg } from '../src/files.js';
 import { dateKey, fromSqlTime, toSqlTime } from '../src/lib/dates.js';
 import { cosineSimilarity } from '../src/lib/face.js';
@@ -162,4 +163,81 @@ test('isAllowedOrigin permits localhost, exact origins, and safe subdomain wildc
   assert.ok(!isAllowedOrigin('https://evil.vercel.app.attacker.com', origins));
   assert.ok(!isAllowedOrigin('http://smart-attendance-emp.vercel.app', origins));
   assert.ok(!isAllowedOrigin('https://other.example.com', origins));
+});
+
+test('loadConfig parses DATABASE_URL, SSL, Cloudinary, and bootstrapAdmin', () => {
+  const cfg = loadConfig({
+    JWT_SECRET: 's'.repeat(40),
+    DATABASE_URL: 'mysql://u%3A1:p%40ss@gateway01.ap-southeast-1.prod.aws.tidbcloud.com:4000/smart_attendance?ssl-mode=REQUIRED',
+    DB_SSL_REJECT_UNAUTHORIZED: 'false',
+    CLOUDINARY_CLOUD_NAME: 'demo-cloud',
+    CLOUDINARY_API_KEY: '12345',
+    CLOUDINARY_API_SECRET: 'secret-key',
+    ADMIN_EMAIL: 'ADMIN@Example.com',
+    ADMIN_PASSWORD: 'StrongPassword123',
+    ADMIN_NAME: 'Owner',
+  });
+  assert.equal(cfg.db.host, 'gateway01.ap-southeast-1.prod.aws.tidbcloud.com');
+  assert.equal(cfg.db.port, 4000);
+  assert.equal(cfg.db.user, 'u:1');
+  assert.equal(cfg.db.password, 'p@ss');
+  assert.equal(cfg.db.database, 'smart_attendance');
+  assert.deepEqual(cfg.db.ssl, { rejectUnauthorized: false });
+  assert.deepEqual(cfg.cloudinary, {
+    cloudName: 'demo-cloud',
+    apiKey: '12345',
+    apiSecret: 'secret-key',
+    folder: 'smart_attendance',
+  });
+  assert.deepEqual(cfg.bootstrapAdmin, {
+    email: 'admin@example.com',
+    password: 'StrongPassword123',
+    name: 'Owner',
+  });
+});
+
+test('createFileStore supports Cloudinary upload, passthrough URL, traversal guard, and destroy', async () => {
+  const calls = [];
+  const mockFetch = async (url, init) => {
+    calls.push({ url, body: init.body });
+    if (url.endsWith('/image/upload')) {
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          secure_url: 'https://res.cloudinary.com/demo/image/upload/v99/smart_attendance/selfies/u1/pic.jpg',
+        }),
+      };
+    }
+    return { ok: true, status: 200, json: async () => ({ result: 'ok' }) };
+  };
+
+  const files = createFileStore({
+    uploadDir: os.tmpdir(),
+    jwtSecret: 'x'.repeat(32),
+    publicUrl: '',
+    cloudinary: {
+      cloudName: 'demo',
+      apiKey: 'key1',
+      apiSecret: 'sec1',
+      folder: 'smart_attendance',
+    },
+    fetchImpl: mockFetch,
+  });
+
+  assert.equal(files.mode, 'cloudinary');
+  await assert.rejects(() => files.saveJpeg('../evil.jpg', Buffer.from([0xff, 0xd8, 0xff])));
+
+  const stored = await files.saveJpeg('selfies/u1/pic.jpg', Buffer.from([0xff, 0xd8, 0xff, 0xe0]));
+  assert.equal(stored, 'https://res.cloudinary.com/demo/image/upload/v99/smart_attendance/selfies/u1/pic.jpg');
+  assert.equal(files.url(stored, null), stored);
+  assert.equal(calls[0].url, 'https://api.cloudinary.com/v1_1/demo/image/upload');
+  assert.equal(calls[0].body.get('public_id'), 'smart_attendance/selfies/u1/pic');
+  assert.equal(calls[0].body.get('api_key'), 'key1');
+  assert.match(calls[0].body.get('signature'), /^[0-9a-f]{40}$/);
+
+  await files.remove(stored);
+  assert.equal(calls[1].url, 'https://api.cloudinary.com/v1_1/demo/image/destroy');
+  assert.equal(calls[1].body.get('public_id'), 'smart_attendance/selfies/u1/pic');
+  assert.match(calls[1].body.get('signature'), /^[0-9a-f]{40}$/);
 });
