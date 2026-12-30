@@ -1,5 +1,12 @@
-# Starts local MySQL, Express API (:8080), and a Cloudflare Quick Tunnel (HTTPS).
-# Keep this window open while your Vercel apps are using your local machine as the backend.
+# Starts local MySQL, Express API (:8080), and a public HTTPS tunnel.
+# Usage:
+#   .\start-local-backend.ps1                    (default: localhost.run via built-in SSH)
+#   .\start-local-backend.ps1 -Tunnel cloudflared
+
+param(
+  [ValidateSet('localhostrun', 'cloudflared')]
+  [string]$Tunnel = 'localhostrun'
+)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -39,20 +46,25 @@ if (-not $apiUp) {
   Write-Host '    Express API is already running.' -ForegroundColor Green
 }
 
-Write-Host '3/3 Starting Cloudflare Quick Tunnel -> http://127.0.0.1:8080...' -ForegroundColor Cyan
-$cf = (Get-Command cloudflared -ErrorAction SilentlyContinue).Source
-if (-not $cf -and (Test-Path 'C:\Program Files (x86)\cloudflared\cloudflared.exe')) {
-  $cf = 'C:\Program Files (x86)\cloudflared\cloudflared.exe'
-}
-if (-not $cf -and (Test-Path 'C:\Program Files\cloudflared\cloudflared.exe')) {
-  $cf = 'C:\Program Files\cloudflared\cloudflared.exe'
-}
-if (-not $cf) {
-  throw 'cloudflared not found. Install with: winget install --id Cloudflare.cloudflared -e'
-}
+Write-Host ''
+Write-Host 'Copy the public https:// URL printed below and set it as VITE_API_URL in Vercel,' -ForegroundColor Yellow
+Write-Host 'OR open your Vercel app once with ?api=https://YOUR-TUNNEL-URL' -ForegroundColor Yellow
+Write-Host ''
 
-Write-Host ''
-Write-Host 'Copy the https://*.trycloudflare.com URL below and set it as VITE_API_URL in Vercel,' -ForegroundColor Yellow
-Write-Host 'OR open your Vercel app once with ?api=https://YOUR-TUNNEL-URL.trycloudflare.com' -ForegroundColor Yellow
-Write-Host ''
-& $cf tunnel --url http://127.0.0.1:8080
+if ($Tunnel -eq 'cloudflared') {
+  Write-Host '3/3 Starting Cloudflare Quick Tunnel -> http://127.0.0.1:8080...' -ForegroundColor Cyan
+  $cf = (Get-Command cloudflared -ErrorAction SilentlyContinue).Source
+  if (-not $cf -and (Test-Path 'C:\Program Files (x86)\cloudflared\cloudflared.exe')) {
+    $cf = 'C:\Program Files (x86)\cloudflared\cloudflared.exe'
+  }
+  if (-not $cf -and (Test-Path 'C:\Program Files\cloudflared\cloudflared.exe')) {
+    $cf = 'C:\Program Files\cloudflared\cloudflared.exe'
+  }
+  if (-not $cf) {
+    throw 'cloudflared not found. Install with: winget install --id Cloudflare.cloudflared -e'
+  }
+  & $cf tunnel --url http://127.0.0.1:8080
+} else {
+  Write-Host '3/3 Starting localhost.run SSH HTTPS Tunnel -> http://127.0.0.1:8080...' -ForegroundColor Cyan
+  ssh -o StrictHostKeyChecking=no -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -R 80:127.0.0.1:8080 nokey@localhost.run
+}
