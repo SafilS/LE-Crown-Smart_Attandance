@@ -35,7 +35,7 @@ async function submit() {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-canvas relative overflow-hidden safe-top safe-bottom">
+  <div class="min-h-screen flex flex-col items-center justify-center px-6 bg-canvas relative overflow-hidden safe-py-12">
     <!-- Subtle warm golden showroom spotlight -->
     <div
       aria-hidden="true"

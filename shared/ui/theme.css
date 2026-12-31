@@ -199,14 +199,23 @@ html.dark {
 
   .input-lux {
     width: 100%;
-    padding: 0.8rem 0.98rem;
+    padding: 0.78rem 0.98rem;
     min-height: 46px;
     border-radius: var(--radius-md);
     background-color: var(--color-recessed);
-    border: 1px solid transparent;
+    border: 1px solid rgb(17 19 21 / 0.10);
     color: var(--color-ink);
+    font-size: 16px;
     font-weight: 400;
     transition: border-color 220ms var(--ease-apple), box-shadow 220ms var(--ease-apple), background-color 220ms var(--ease-apple);
+  }
+  @media (min-width: 640px) {
+    .input-lux {
+      font-size: 0.9375rem;
+    }
+  }
+  html.dark .input-lux {
+    border-color: rgb(255 255 255 / 0.09);
   }
   .input-lux::placeholder {
     color: var(--color-ink-3);
@@ -221,6 +230,13 @@ html.dark {
   html.dark .input-lux:focus {
     border-color: rgb(253 224 71 / 0.65);
     box-shadow: 0 0 0 4px rgb(253 224 71 / 0.12);
+  }
+
+  .modal-footer {
+    padding: 1rem 1.5rem calc(1.15rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    flex-shrink: 0;
   }
 
   .btn-primary {
@@ -428,6 +444,19 @@ html.dark {
 }
 .safe-bottom {
   padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.safe-pt-4 {
+  padding-top: calc(1rem + env(safe-area-inset-top, 0px));
+}
+.safe-pb-5 {
+  padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+}
+.safe-py-12 {
+  padding-top: calc(3rem + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(3rem + env(safe-area-inset-bottom, 0px));
+}
+.nav-safe-bottom {
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;

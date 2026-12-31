@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
       <!-- Floating Glassmorphic Capsule Bottom Navigation -->
       <div
         v-if="showBottomNav"
-        class="fixed bottom-0 inset-x-0 z-30 pointer-events-none safe-bottom px-4 pb-3"
+        class="fixed bottom-0 inset-x-0 z-30 pointer-events-none px-4 nav-safe-bottom"
       >
         <nav
           aria-label="Primary"

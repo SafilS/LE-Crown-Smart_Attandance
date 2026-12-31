@@ -42,8 +42,8 @@ async function save() {
 <template>
   <BaseModal max-width-class="max-w-sm" labelled-by="pw-modal-title" @close="emit('close')">
     <form @submit.prevent="save" class="flex flex-col">
-      <div class="px-6 pt-3 pb-2 flex items-center justify-between gap-2">
-        <h2 id="pw-modal-title" class="text-[19px] font-semibold tracking-[-0.025em] text-ink truncate">
+      <div class="px-6 pt-5 sm:pt-6 pb-2 flex items-center justify-between gap-2">
+        <h2 id="pw-modal-title" class="font-display text-[25px] font-semibold tracking-[-0.01em] text-ink truncate leading-tight">
           Reset password
         </h2>
         <button
@@ -63,7 +63,7 @@ async function save() {
           <button
             type="button"
             @click="suggest"
-            class="inline-flex items-center gap-1 min-h-[36px] px-2 text-[12.5px] font-medium text-brand-500 hover:underline shrink-0 transition"
+            class="inline-flex items-center gap-1 min-h-[36px] px-2 text-[12.5px] font-medium text-brand-500 dark:text-accent-yellow hover:underline shrink-0 transition"
           >
             <Sparkles class="w-3.5 h-3.5" />
             Suggest
@@ -81,11 +81,11 @@ async function save() {
         <p class="text-[12.5px] text-ink-3">They'll be signed out on other devices.</p>
         <p v-if="error" role="alert" class="text-[12.5px] text-danger-700 font-medium">{{ error }}</p>
       </div>
-      <div class="px-6 py-4 border-t border-line flex gap-2.5 safe-bottom">
+      <div class="modal-footer flex gap-2.5">
         <button type="button" @click="emit('close')" class="btn-ghost px-5 py-3 text-[14px]">
           Cancel
         </button>
-        <button type="submit" :disabled="busy" class="btn-obsidian flex-1 py-3 text-[14px] disabled:opacity-50">
+        <button type="submit" :disabled="busy" class="btn-primary flex-1 py-3 text-[14px] disabled:opacity-50">
           {{ busy ? 'Saving…' : 'Update' }}
         </button>
       </div>

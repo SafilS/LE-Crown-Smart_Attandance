@@ -274,7 +274,7 @@ onBeforeUnmount(revokeAllWorkPhotos);
           :key="idx"
           :class="[
             'h-[3px] flex-1 rounded-full transition-colors duration-300',
-            idx <= stageIndex ? 'bg-brand-500' : 'bg-line',
+            idx <= stageIndex ? 'bg-brand-500 dark:bg-accent-yellow' : 'bg-line',
           ]"
         />
       </div>
@@ -512,7 +512,7 @@ onBeforeUnmount(revokeAllWorkPhotos);
         <!-- Done with animated SVG tick -->
         <div v-else-if="step === 'done' && resultPunch" key="done" class="card-surface p-7 text-center space-y-5">
           <div
-            class="mx-auto h-16 w-16 rounded-full bg-brand-500 text-white flex items-center justify-center shadow-[0_18px_36px_-14px_rgba(14,83,72,0.5)]"
+            class="mx-auto h-16 w-16 rounded-full bg-brand-500 dark:bg-accent-yellow text-white dark:text-[#090A0C] flex items-center justify-center shadow-[0_18px_36px_-14px_rgba(253,224,71,0.45)]"
             aria-hidden="true"
           >
             <svg class="w-8 h-8 tick-draw" viewBox="0 0 24 24" fill="none">

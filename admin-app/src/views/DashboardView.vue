@@ -442,7 +442,7 @@ function onCloseDetail() {
             </div>
             <div class="h-1.5 w-full rounded-full bg-recessed overflow-hidden">
               <div
-                class="h-full bg-brand-500 rounded-full transition-all duration-500"
+                class="h-full bg-brand-500 dark:bg-accent-yellow rounded-full transition-[width] duration-500"
                 :style="{ width: `${s.scheduled ? Math.min(100, (s.attended / s.scheduled) * 100) : 0}%` }"
               />
             </div>
@@ -460,7 +460,7 @@ function onCloseDetail() {
             />
             <!-- A5 / D3 Map Legend -->
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-[12px] text-ink-2">
-              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-brand-500" />Site</span>
+              <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-brand-500 dark:bg-accent-yellow" />Site</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-success-500" />Checked in</span>
               <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-warn-500" />Flagged</span>
             </div>
@@ -551,7 +551,7 @@ function onCloseDetail() {
             </div>
             <div class="h-1.5 w-full rounded-full bg-recessed overflow-hidden">
               <div
-                class="h-full bg-brand-500 rounded-full transition-all duration-500"
+                class="h-full bg-brand-500 dark:bg-accent-yellow rounded-full transition-[width] duration-500"
                 :style="{ width: `${s.scheduled ? Math.min(100, (s.attended / s.scheduled) * 100) : 0}%` }"
               />
             </div>
@@ -566,7 +566,7 @@ function onCloseDetail() {
         <div class="card-surface p-3 space-y-2.5">
           <SiteMap :key="`d_${validSelectedSiteId || 'all'}`" :sites="visibleSites" :pins="mapPins" height-class="h-[300px]" />
           <div class="flex flex-wrap items-center gap-x-4 gap-y-1 px-1 text-[12px] text-ink-2">
-            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-brand-500" />Site</span>
+            <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-sm bg-brand-500 dark:bg-accent-yellow" />Site</span>
             <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-success-500" />Checked in</span>
             <span class="inline-flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-warn-500" />Flagged</span>
           </div>

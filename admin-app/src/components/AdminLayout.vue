@@ -292,7 +292,7 @@ async function signOut() {
     </div>
 
     <!-- Floating Glassmorphic Capsule Bottom Tab Bar (mobile) -->
-    <div class="fixed bottom-0 inset-x-0 z-30 pointer-events-none safe-bottom px-3 pb-3 lg:hidden">
+    <div class="fixed bottom-0 inset-x-0 z-30 pointer-events-none px-3 nav-safe-bottom lg:hidden">
       <nav
         aria-label="Primary"
         class="pointer-events-auto nav-capsule rounded-[26px] grid grid-cols-5 h-[64px] px-1 items-center"
@@ -361,7 +361,7 @@ async function signOut() {
           Esc
         </button>
       </div>
-      <div class="max-h-80 overflow-y-auto p-2 space-y-0.5 safe-bottom">
+      <div class="max-h-80 overflow-y-auto p-2 space-y-0.5 safe-pb-5">
         <p v-if="!paletteResults.length" class="p-6 text-center text-[13.5px] text-ink-3">
           No matches found.
         </p>

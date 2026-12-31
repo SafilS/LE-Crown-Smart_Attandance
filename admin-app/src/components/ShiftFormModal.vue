@@ -145,10 +145,10 @@ function onSubmit() {
 <template>
   <BaseModal max-width-class="max-w-md" labelled-by="shift-modal-title" @close="emit('close')">
     <form @submit.prevent="onSubmit" class="flex flex-col flex-1 min-h-0">
-      <div class="px-6 pt-3 pb-3 flex items-start justify-between gap-3">
+      <div class="px-6 pt-5 sm:pt-6 pb-3 flex items-start justify-between gap-3">
         <div>
-          <p class="text-[12px] font-medium text-ink-3">Step {{ step }} of {{ TOTAL_STEPS }}</p>
-          <h2 id="shift-modal-title" class="text-[21px] font-semibold tracking-[-0.03em] text-ink leading-snug mt-0.5">
+          <p class="text-[11.5px] uppercase tracking-[0.14em] font-medium text-ink-3">Step {{ step }} of {{ TOTAL_STEPS }}</p>
+          <h2 id="shift-modal-title" class="font-display text-[26px] font-semibold tracking-[-0.01em] text-ink leading-tight mt-0.5">
             {{ stepHeading }}
           </h2>
         </div>
@@ -169,7 +169,7 @@ function onSubmit() {
             :key="idx"
             :class="[
               'h-[3px] rounded-full transition-colors duration-300',
-              idx <= step ? 'bg-brand-500' : 'bg-line',
+              idx <= step ? 'bg-brand-500 dark:bg-accent-yellow' : 'bg-line',
             ]"
           />
         </div>
@@ -182,8 +182,8 @@ function onSubmit() {
             :aria-selected="step === idx + 1"
             @click="goToStep(idx + 1)"
             :class="[
-              'py-2 rounded-xl text-[12px] font-medium transition-all duration-200',
-              step === idx + 1 ? 'bg-surface text-ink shadow-1' : 'text-ink-2 hover:text-ink',
+              'py-2 rounded-xl text-[12px] font-medium transition-[background-color,color,box-shadow] duration-200',
+              step === idx + 1 ? 'bg-surface text-ink dark:text-accent-yellow shadow-1' : 'text-ink-2 hover:text-ink',
             ]"
           >
             {{ label }}
@@ -196,7 +196,7 @@ function onSubmit() {
           <div v-if="step === 1" key="hours" class="space-y-4">
             <div class="space-y-2">
               <label class="block text-[12.5px] font-medium text-ink-2">Shift name</label>
-              <input v-model="name" type="text" autofocus placeholder="e.g. General" class="input-lux py-3.5 text-[16px]" />
+              <input v-model="name" type="text" autofocus placeholder="e.g. General" class="input-lux" />
               <div v-if="!shift" class="flex flex-wrap gap-2 pt-0.5">
                 <button
                   v-for="s in nameSuggestions"
@@ -205,7 +205,9 @@ function onSubmit() {
                   @click="applyNameSuggestion(s)"
                   :class="[
                     'px-4 min-h-[38px] rounded-full text-[12.5px] font-medium transition active:scale-95',
-                    name === s.name ? 'bg-ink text-canvas' : 'bg-recessed text-ink-2 hover:text-ink',
+                    name === s.name
+                      ? 'bg-hero text-accent-yellow border border-accent-yellow/25 dark:bg-accent-yellow dark:text-[#090A0C] dark:border-accent-yellow'
+                      : 'bg-recessed text-ink-2 hover:text-ink',
                   ]"
                 >
                   {{ s.name }}
@@ -236,7 +238,9 @@ function onSubmit() {
                 @click="toggleDay(d.id)"
                 :class="[
                   'h-11 rounded-full text-[13.5px] font-medium transition active:scale-95',
-                  workDays.has(d.id) ? 'bg-ink text-canvas' : 'bg-recessed text-ink-2 hover:text-ink',
+                  workDays.has(d.id)
+                    ? 'bg-hero text-accent-yellow border border-accent-yellow/25 dark:bg-accent-yellow dark:text-[#090A0C] dark:border-accent-yellow'
+                    : 'bg-recessed text-ink-2 hover:text-ink',
                 ]"
               >
                 {{ d.short }}
@@ -249,7 +253,9 @@ function onSubmit() {
                 @click="setDayPreset([1, 2, 3, 4, 5])"
                 :class="[
                   'px-4 min-h-[40px] rounded-full text-[12.5px] font-medium transition active:scale-95',
-                  isSameDays([1, 2, 3, 4, 5]) ? 'bg-brand-500 text-white' : 'bg-recessed text-ink',
+                  isSameDays([1, 2, 3, 4, 5])
+                    ? 'bg-hero text-accent-yellow border border-accent-yellow/25 dark:bg-accent-yellow dark:text-[#090A0C] dark:border-accent-yellow'
+                    : 'bg-recessed text-ink',
                 ]"
               >
                 Mon – Fri
@@ -259,7 +265,9 @@ function onSubmit() {
                 @click="setDayPreset([1, 2, 3, 4, 5, 6])"
                 :class="[
                   'px-4 min-h-[40px] rounded-full text-[12.5px] font-medium transition active:scale-95',
-                  isSameDays([1, 2, 3, 4, 5, 6]) ? 'bg-brand-500 text-white' : 'bg-recessed text-ink',
+                  isSameDays([1, 2, 3, 4, 5, 6])
+                    ? 'bg-hero text-accent-yellow border border-accent-yellow/25 dark:bg-accent-yellow dark:text-[#090A0C] dark:border-accent-yellow'
+                    : 'bg-recessed text-ink',
                 ]"
               >
                 Mon – Sat
@@ -269,7 +277,9 @@ function onSubmit() {
                 @click="setDayPreset([1, 2, 3, 4, 5, 6, 7])"
                 :class="[
                   'px-4 min-h-[40px] rounded-full text-[12.5px] font-medium transition active:scale-95',
-                  isSameDays([1, 2, 3, 4, 5, 6, 7]) ? 'bg-brand-500 text-white' : 'bg-recessed text-ink',
+                  isSameDays([1, 2, 3, 4, 5, 6, 7])
+                    ? 'bg-hero text-accent-yellow border border-accent-yellow/25 dark:bg-accent-yellow dark:text-[#090A0C] dark:border-accent-yellow'
+                    : 'bg-recessed text-ink',
                 ]"
               >
                 Every day
@@ -305,7 +315,7 @@ function onSubmit() {
         </p>
       </div>
 
-      <div class="px-6 py-4 border-t border-line flex items-center gap-2.5 safe-bottom">
+      <div class="modal-footer flex items-center gap-2.5">
         <button v-if="step > 1" type="button" @click="goToStep(step - 1)" class="btn-ghost px-4 py-3 text-[14px]">
           <ArrowLeft class="w-4 h-4" />
           Back
@@ -314,7 +324,7 @@ function onSubmit() {
           Cancel
         </button>
 
-        <button v-if="step < TOTAL_STEPS" type="button" @click="goToStep(step + 1)" class="btn-obsidian flex-1 py-3 text-[14.5px]">
+        <button v-if="step < TOTAL_STEPS" type="button" @click="goToStep(step + 1)" class="btn-primary flex-1 py-3 text-[14.5px]">
           <span>Continue</span>
           <ArrowRight class="w-4 h-4" />
         </button>

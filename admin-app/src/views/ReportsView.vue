@@ -129,7 +129,7 @@ function doExport(format) {
         <span class="truncate">{{ rangeLabel }}</span>
         <span
           v-if="activeFilterCount > 0"
-          class="h-5 min-w-[20px] px-1.5 rounded-full bg-brand-500 text-white text-[11px] font-semibold flex items-center justify-center shrink-0 tabular-nums"
+          class="h-5 min-w-[20px] px-1.5 rounded-full bg-brand-500 dark:bg-accent-yellow text-white dark:text-[#090A0C] text-[11px] font-semibold flex items-center justify-center shrink-0 tabular-nums"
         >
           {{ activeFilterCount }}
         </span>

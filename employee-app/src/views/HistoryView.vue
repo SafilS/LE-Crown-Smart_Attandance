@@ -352,7 +352,7 @@ const monthShortFmt = new Intl.DateTimeFormat('en-IN', { month: 'short' });
       labelled-by="day-detail-title"
       @close="selectedDay = null"
     >
-      <div class="px-6 pt-3 pb-3 flex items-center justify-between gap-2 border-b border-line">
+      <div class="px-6 pt-5 sm:pt-6 pb-3 flex items-center justify-between gap-2 border-b border-line">
         <div>
           <h2 id="day-detail-title" class="text-[18px] font-semibold tracking-[-0.025em] text-ink">
             {{ formatDay(selectedDay.day) }}
@@ -371,7 +371,7 @@ const monthShortFmt = new Intl.DateTimeFormat('en-IN', { month: 'short' });
         </button>
       </div>
 
-      <div class="px-6 py-4 space-y-4 text-[13.5px] tabular-nums max-h-[75vh] overflow-y-auto overscroll-contain safe-bottom">
+      <div class="px-6 py-4 space-y-4 text-[13.5px] tabular-nums max-h-[75vh] overflow-y-auto overscroll-contain safe-pb-5">
         <template v-if="selectedDay.record">
           <div v-if="selectedDay.record.checkIn.photoUrl" class="flex gap-3">
             <button

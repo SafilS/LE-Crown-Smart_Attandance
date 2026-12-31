@@ -33,7 +33,7 @@ async function submit() {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-canvas relative overflow-hidden safe-top safe-bottom">
+  <div class="min-h-screen flex flex-col items-center justify-center px-6 bg-canvas relative overflow-hidden safe-py-12">
     <div
       aria-hidden="true"
       class="pointer-events-none fixed -top-36 left-1/2 -translate-x-1/2 w-[560px] h-[380px] rounded-full opacity-28 dark:opacity-30 blur-3xl"

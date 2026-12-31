@@ -81,9 +81,9 @@ async function submitReview(decision) {
 
 <template>
   <BaseModal max-width-class="max-w-2xl" labelled-by="att-detail-title" @close="emit('close')">
-    <div class="px-6 pt-3 pb-3 flex items-start justify-between gap-3">
+    <div class="px-6 pt-5 sm:pt-6 pb-3 flex items-start justify-between gap-3">
       <div class="min-w-0">
-        <h2 id="att-detail-title" class="text-[20px] font-semibold tracking-[-0.03em] text-ink truncate">
+        <h2 id="att-detail-title" class="font-display text-[26px] font-semibold tracking-[-0.01em] text-ink truncate leading-tight">
           {{ record.employeeName }}
         </h2>
         <p class="text-[13px] text-ink-2 tabular-nums mt-0.5">
@@ -240,7 +240,7 @@ async function submitReview(decision) {
       </Transition>
     </div>
 
-    <div v-if="record.flagged" class="px-6 py-4 border-t border-line space-y-2.5 safe-bottom">
+    <div v-if="record.flagged" class="modal-footer space-y-2.5">
       <p v-if="error" role="alert" class="text-[12.5px] text-danger-700 font-medium">{{ error }}</p>
 
       <div :class="['accordion', showNote ? 'open' : '']">
@@ -274,6 +274,6 @@ async function submitReview(decision) {
         </button>
       </div>
     </div>
-    <div v-else class="safe-bottom sm:hidden" />
+    <div v-else class="pb-4 sm:pb-2 safe-bottom" />
   </BaseModal>
 </template>

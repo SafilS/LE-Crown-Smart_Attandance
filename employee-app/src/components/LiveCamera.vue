@@ -104,7 +104,7 @@ onBeforeUnmount(stopCamera);
 
 <template>
   <div class="fixed inset-0 z-50 bg-[#090B0E] flex flex-col safe-top safe-bottom">
-    <header class="absolute top-0 inset-x-0 z-20 px-4 pt-4 pb-3 flex items-center justify-between gap-2 safe-top pointer-events-none">
+    <header class="absolute top-0 inset-x-0 z-20 px-4 pb-3 flex items-center justify-between gap-2 safe-pt-4 pointer-events-none">
       <div class="pointer-events-auto px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md border border-white/15">
         <h2 class="text-[13px] font-semibold text-accent-yellow tracking-[-0.01em]">{{ props.title }}</h2>
       </div>

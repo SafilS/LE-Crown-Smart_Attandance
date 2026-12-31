@@ -44,7 +44,7 @@ async function copyLink() {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[#0C0E10] text-white flex flex-col items-center justify-center px-6 py-12 relative overflow-hidden safe-top safe-bottom">
+  <div class="min-h-screen bg-[#0C0E10] text-white flex flex-col items-center justify-center px-6 relative overflow-hidden safe-py-12">
     <!-- Warm architectural gold aura -->
     <div
       aria-hidden="true"

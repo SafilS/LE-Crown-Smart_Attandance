@@ -192,10 +192,10 @@ function onSubmit() {
 <template>
   <BaseModal max-width-class="max-w-lg" labelled-by="site-modal-title" @close="emit('close')">
     <form @submit.prevent="onSubmit" class="flex flex-col flex-1 min-h-0">
-      <div class="px-6 pt-3 pb-3 flex items-start justify-between gap-3">
+      <div class="px-6 pt-5 sm:pt-6 pb-3 flex items-start justify-between gap-3">
         <div>
-          <p class="text-[12px] font-medium text-ink-3">Step {{ step }} of {{ TOTAL_STEPS }}</p>
-          <h2 id="site-modal-title" class="text-[21px] font-semibold tracking-[-0.03em] text-ink leading-snug mt-0.5">
+          <p class="text-[11.5px] uppercase tracking-[0.14em] font-medium text-ink-3">Step {{ step }} of {{ TOTAL_STEPS }}</p>
+          <h2 id="site-modal-title" class="font-display text-[26px] font-semibold tracking-[-0.01em] text-ink leading-tight mt-0.5">
             {{ stepHeading }}
           </h2>
         </div>
@@ -216,7 +216,7 @@ function onSubmit() {
             :key="idx"
             :class="[
               'h-[3px] rounded-full transition-colors duration-300',
-              idx <= step ? 'bg-brand-500' : 'bg-line',
+              idx <= step ? 'bg-brand-500 dark:bg-accent-yellow' : 'bg-line',
             ]"
           />
         </div>
@@ -227,7 +227,7 @@ function onSubmit() {
           <div v-if="step === 1" key="details" class="space-y-4">
             <div class="space-y-1.5">
               <label class="block text-[12.5px] font-medium text-ink-2">Site name</label>
-              <input v-model="name" type="text" autofocus placeholder="e.g. Indiranagar Studio" class="input-lux py-3.5 text-[16px]" />
+              <input v-model="name" type="text" autofocus placeholder="e.g. Indiranagar Studio" class="input-lux" />
             </div>
 
             <div class="space-y-1.5">
@@ -265,7 +265,7 @@ function onSubmit() {
               type="button"
               @click="useCurrentLocation"
               :disabled="locating"
-              class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-brand-50 text-brand-500 text-[13.5px] font-medium flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.985] transition disabled:opacity-60"
+              class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-brand-50 text-brand-500 dark:bg-accent-yellow/12 dark:text-accent-yellow dark:border dark:border-accent-yellow/25 text-[13.5px] font-medium flex items-center justify-center gap-2 hover:brightness-95 active:scale-[0.985] transition disabled:opacity-60"
             >
               <LocateFixed :class="['w-4 h-4', locating ? 'animate-pulse' : '']" />
               {{ locating ? 'Finding you…' : 'Use my current location' }}
@@ -290,7 +290,7 @@ function onSubmit() {
                 class="w-full min-h-[44px] px-4 py-2.5 flex items-center justify-between gap-2 text-[12.5px]"
               >
                 <span class="text-ink-2 tabular-nums">{{ coordLabel }}</span>
-                <span class="inline-flex items-center gap-1 font-medium text-brand-500">
+                <span class="inline-flex items-center gap-1 font-medium text-brand-500 dark:text-accent-yellow">
                   Enter coordinates
                   <ChevronDown :class="['w-3.5 h-3.5 transition-transform duration-200', showCoords ? 'rotate-180' : '']" />
                 </span>
@@ -329,7 +329,9 @@ function onSubmit() {
                 @click="radius = p"
                 :class="[
                   'min-h-[42px] rounded-full text-[13px] font-medium tabular-nums transition active:scale-95',
-                  Math.round(radius) === p ? 'bg-ink text-canvas' : 'bg-recessed text-ink hover:brightness-95',
+                  Math.round(radius) === p
+                    ? 'bg-hero text-accent-yellow border border-accent-yellow/25 dark:bg-accent-yellow dark:text-[#090A0C] dark:border-accent-yellow'
+                    : 'bg-recessed text-ink hover:brightness-95',
                 ]"
               >
                 {{ p }} m
@@ -337,7 +339,7 @@ function onSubmit() {
             </div>
 
             <div class="flex items-center gap-3 px-1">
-              <input v-model.number="radius" type="range" min="25" max="1000" step="25" aria-label="Radius in meters" class="flex-1 accent-brand-500" />
+              <input v-model.number="radius" type="range" min="25" max="1000" step="25" aria-label="Radius in meters" class="flex-1 accent-brand-500 dark:accent-accent-yellow" />
               <span class="text-[14px] font-semibold text-ink tabular-nums w-14 text-right">{{ Math.round(radius) }} m</span>
             </div>
             <p class="text-[12.5px] text-ink-2">
@@ -351,7 +353,7 @@ function onSubmit() {
         </p>
       </div>
 
-      <div class="px-6 py-4 border-t border-line flex items-center gap-2.5 safe-bottom">
+      <div class="modal-footer flex items-center gap-2.5">
         <button v-if="step > 1" type="button" @click="goToStep(step - 1)" class="btn-ghost px-4 py-3 text-[14px]">
           <ArrowLeft class="w-4 h-4" />
           Back
@@ -360,7 +362,7 @@ function onSubmit() {
           Cancel
         </button>
 
-        <button v-if="step < TOTAL_STEPS" type="button" @click="goToStep(step + 1)" class="btn-obsidian flex-1 py-3 text-[14.5px]">
+        <button v-if="step < TOTAL_STEPS" type="button" @click="goToStep(step + 1)" class="btn-primary flex-1 py-3 text-[14.5px]">
           <span>Continue</span>
           <ArrowRight class="w-4 h-4" />
         </button>

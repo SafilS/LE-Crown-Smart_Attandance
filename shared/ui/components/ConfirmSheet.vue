@@ -12,8 +12,8 @@ const { activeConfirm, settleConfirm } = useConfirm();
     labelled-by="confirm-sheet-title"
     @close="settleConfirm(false)"
   >
-    <div class="px-6 pt-4 pb-5 space-y-2">
-      <h2 id="confirm-sheet-title" class="text-[19px] font-semibold tracking-[-0.025em] text-ink">
+    <div class="px-6 pt-5 sm:pt-6 pb-5 space-y-2">
+      <h2 id="confirm-sheet-title" class="font-display text-[24px] font-semibold tracking-[-0.01em] text-ink leading-tight">
         {{ activeConfirm.title }}
       </h2>
       <p v-if="activeConfirm.message" class="text-[14px] text-ink-2 leading-relaxed">
@@ -21,7 +21,7 @@ const { activeConfirm, settleConfirm } = useConfirm();
       </p>
     </div>
 
-    <div class="px-6 py-4 border-t border-line flex items-center gap-2.5 safe-bottom">
+    <div class="modal-footer flex items-center gap-2.5">
       <button
         type="button"
         @click="settleConfirm(false)"
@@ -34,7 +34,7 @@ const { activeConfirm, settleConfirm } = useConfirm();
         @click="settleConfirm(true)"
         :class="[
           'flex-1 px-4 py-3 text-[14px]',
-          activeConfirm.destructive ? 'btn-danger' : 'btn-obsidian',
+          activeConfirm.destructive ? 'btn-danger' : 'btn-primary',
         ]"
       >
         {{ activeConfirm.confirmLabel }}
