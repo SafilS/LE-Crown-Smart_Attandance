@@ -415,7 +415,7 @@ onBeforeUnmount(revokeAllWorkPhotos);
               <ShieldCheck class="w-3.5 h-3.5 text-brand-500" />
               Live camera only
             </div>
-            <h2 class="text-[20px] font-semibold tracking-[-0.03em] text-ink pt-1">
+            <h2 class="font-display text-[28px] font-semibold tracking-[-0.01em] text-ink leading-tight">
               {{ isCheckIn ? 'Start of work photos' : 'Completed work photos' }}
             </h2>
             <p class="text-[13px] text-ink-2 leading-relaxed">
@@ -520,7 +520,7 @@ onBeforeUnmount(revokeAllWorkPhotos);
             </svg>
           </div>
           <div class="space-y-1">
-            <h2 class="text-[26px] font-semibold tracking-[-0.035em] text-ink">
+            <h2 class="font-display text-[32px] font-semibold tracking-[-0.01em] text-ink leading-none">
               {{ punchKind === 'out' ? 'Checked out' : 'Checked in' }}
             </h2>
             <p class="text-[14.5px] text-ink-2 tabular-nums">

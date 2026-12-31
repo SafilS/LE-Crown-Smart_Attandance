@@ -60,8 +60,8 @@ const svgSizes = {
     <div v-if="showWordmark" class="min-w-0">
       <p
         :class="[
-          'font-semibold tracking-[-0.03em] leading-none truncate',
-          size === 'lg' ? 'text-[22px]' : size === 'md' ? 'text-[17px]' : 'text-[14.5px]',
+          'font-display font-semibold tracking-[0.01em] leading-none truncate',
+          size === 'lg' ? 'text-[30px]' : size === 'md' ? 'text-[22px]' : 'text-[18px]',
           dark ? 'text-white' : 'text-ink',
         ]"
       >
@@ -71,8 +71,8 @@ const svgSizes = {
         :class="[
           'uppercase font-semibold leading-none truncate',
           size === 'lg'
-            ? 'text-[11px] tracking-[0.26em] mt-1.5 text-brand-500 dark:text-accent-yellow'
-            : 'text-[9.5px] tracking-[0.22em] mt-1 text-brand-500 dark:text-accent-yellow',
+            ? 'text-[10.5px] tracking-[0.3em] mt-1.5 text-brand-500 dark:text-accent-yellow'
+            : 'text-[9px] tracking-[0.25em] mt-0.5 text-brand-500 dark:text-accent-yellow',
           dark ? '!text-accent-yellow' : '',
         ]"
       >

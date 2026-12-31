@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/cormorant-garamond": "^6.0.2",
     "@litertjs/core": "^2.6.0",
     "@mediapipe/tasks-vision": "^1.5.0",
     "lucide-vue-next": "^1.0.0",

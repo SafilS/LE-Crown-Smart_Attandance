@@ -146,14 +146,16 @@ onMounted(async () => {
       <!-- Personal Greeting -->
       <div class="flex items-center justify-between gap-3 px-0.5">
         <div class="min-w-0">
-          <h1 class="text-[26px] font-semibold tracking-[-0.035em] text-ink leading-tight truncate">
+          <p class="text-[11px] uppercase tracking-[0.18em] text-ink-3 font-medium">
+            {{ formatDay(now) }}
+          </p>
+          <h1 class="font-display text-[32px] font-semibold tracking-[-0.01em] text-ink leading-[1.08] truncate mt-0.5">
             {{ greeting }}, {{ firstName }}
           </h1>
-          <p class="text-[13.5px] text-ink-2 mt-0.5">{{ formatDay(now) }}</p>
         </div>
         <router-link
           to="/profile"
-          class="h-11 w-11 rounded-full bg-hero text-accent-yellow flex items-center justify-center text-[14px] font-medium shrink-0 overflow-hidden active:scale-95 transition"
+          class="h-11 w-11 rounded-full bg-hero text-accent-yellow border border-accent-yellow/30 flex items-center justify-center text-[14px] font-semibold shrink-0 overflow-hidden shadow-[0_8px_20px_-8px_rgba(253,224,71,0.35)] active:scale-95 transition"
           aria-label="Open profile"
         >
           <img
@@ -166,27 +168,31 @@ onMounted(async () => {
         </router-link>
       </div>
 
-      <!-- Obsidian Hero Timepiece -->
-      <section class="card-hero p-6 sm:p-7 space-y-6">
+      <!-- Obsidian Showroom Timepiece -->
+      <section class="card-hero p-6 sm:p-7 space-y-6 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute top-0 inset-x-0 atelier-divider opacity-80"
+        />
         <div class="flex items-center justify-between gap-2">
-          <span :class="['inline-flex items-center gap-2 text-[12.5px] font-medium', heroStatus.text]">
+          <span :class="['inline-flex items-center gap-2 text-[12px] uppercase tracking-[0.12em] font-semibold', heroStatus.text]">
             <span :class="['h-2 w-2 rounded-full', heroStatus.dot]" aria-hidden="true" />
             {{ heroStatus.label }}
           </span>
-          <span v-if="shift" class="text-[12px] text-accent-yellow/85 tabular-nums">
+          <span v-if="shift" class="px-2.5 py-1 rounded-full bg-white/6 border border-accent-yellow/20 text-[11.5px] text-accent-yellow/90 tabular-nums">
             {{ shift.start }} – {{ shift.end }}
           </span>
         </div>
 
         <div class="space-y-2">
           <div class="flex items-baseline gap-1.5 tabular-nums">
-            <span class="text-[52px] sm:text-[56px] font-light tracking-[-0.045em] leading-none text-white">
+            <span class="text-[54px] sm:text-[60px] font-light tracking-[-0.045em] leading-none text-white">
               {{ clockParts.main }}
             </span>
-            <span class="text-[20px] font-light text-accent-yellow/70 leading-none">
+            <span class="text-[21px] font-light text-accent-yellow/75 leading-none">
               {{ clockParts.seconds }}
             </span>
-            <span class="text-[12px] font-medium tracking-[0.06em] text-accent-yellow ml-1.5">
+            <span class="text-[12px] font-semibold tracking-[0.1em] text-accent-yellow ml-1.5">
               {{ clockParts.period }}
             </span>
           </div>
@@ -195,20 +201,20 @@ onMounted(async () => {
           </p>
         </div>
 
-        <!-- A6 Clear action semantics -->
+        <!-- Clear action semantics -->
         <div>
-          <Skeleton v-if="attendance.loadingToday" class-name="h-[52px] w-full rounded-full opacity-20" />
+          <Skeleton v-if="attendance.loadingToday" class-name="h-[54px] w-full rounded-full opacity-20" />
 
-          <!-- Completed status panel (NOT a disabled grey button) -->
+          <!-- Completed status panel -->
           <div
             v-else-if="done"
-            class="rounded-2xl bg-emerald-500/18 border border-emerald-400/25 px-4 py-3.5 flex items-center justify-between gap-3"
+            class="rounded-2xl bg-accent-yellow/12 border border-accent-yellow/30 px-4 py-3.5 flex items-center justify-between gap-3"
           >
             <div class="flex items-center gap-2.5 min-w-0">
-              <CheckCircle2 class="w-5 h-5 text-accent-yellow shrink-0" :stroke-width="1.8" />
+              <CheckCircle2 class="w-5 h-5 text-accent-yellow shrink-0" :stroke-width="1.9" />
               <div class="min-w-0">
-                <p class="text-[14px] font-medium text-white leading-tight">You're all set for today</p>
-                <p class="text-[12px] text-emerald-100/80 tabular-nums mt-0.5">
+                <p class="text-[14px] font-semibold text-white leading-tight">You're all set for today</p>
+                <p class="text-[12px] text-white/75 tabular-nums mt-0.5">
                   Worked {{ formatDuration(evaluation.workedMinutes) }}
                   <template v-if="evaluation.overtimeMinutes > 0"> · OT {{ formatDuration(evaluation.overtimeMinutes) }}</template>
                 </p>
@@ -224,10 +230,10 @@ onMounted(async () => {
             type="button"
             @click="router.push('/punch')"
             :class="[
-              'w-full h-[52px] rounded-full text-[15px] font-semibold inline-flex items-center justify-center transition active:scale-[0.985]',
+              'w-full h-[54px] rounded-full text-[15px] font-semibold tracking-[-0.01em] inline-flex items-center justify-center transition active:scale-[0.985]',
               !record
-                ? 'bg-brand-500 text-white hover:bg-brand-600 shadow-[0_10px_24px_-8px_rgba(14,83,72,0.7)]'
-                : 'bg-amber-400 text-[#111315] hover:bg-amber-300 shadow-[0_10px_24px_-8px_rgba(251,191,36,0.45)]',
+                ? 'bg-accent-yellow text-[#090A0C] hover:bg-accent-yellow-strong shadow-[0_14px_30px_-10px_rgba(253,224,71,0.52)]'
+                : 'bg-amber-400 text-[#090A0C] hover:bg-amber-300 shadow-[0_14px_30px_-10px_rgba(251,191,36,0.48)]',
             ]"
           >
             {{ !record ? 'Check in' : 'Check out' }}

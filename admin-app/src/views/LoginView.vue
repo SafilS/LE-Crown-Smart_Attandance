@@ -36,17 +36,18 @@ async function submit() {
   <div class="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-canvas relative overflow-hidden safe-top safe-bottom">
     <div
       aria-hidden="true"
-      class="pointer-events-none fixed -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[340px] rounded-full opacity-35 dark:opacity-25 blur-3xl"
-      style="background: radial-gradient(circle, var(--color-brand-500) 0%, transparent 68%)"
+      class="pointer-events-none fixed -top-36 left-1/2 -translate-x-1/2 w-[560px] h-[380px] rounded-full opacity-28 dark:opacity-30 blur-3xl"
+      style="background: radial-gradient(circle, #FACC15 0%, rgba(14,83,72,0.28) 54%, transparent 72%)"
     />
 
-    <div class="relative w-full max-w-[360px] space-y-8">
+    <div class="relative w-full max-w-[368px] space-y-8">
       <div class="text-center space-y-5">
         <div class="flex justify-center">
           <BrandLogo size="lg" :show-wordmark="true" :stacked="true" subtitle="Admin Console" />
         </div>
+        <div class="w-14 mx-auto atelier-divider" />
         <div class="space-y-1.5">
-          <h1 class="text-[26px] font-semibold tracking-[-0.035em] text-ink leading-tight">
+          <h1 class="font-display text-[34px] font-semibold tracking-[-0.015em] text-ink leading-[1.08]">
             Welcome back.
           </h1>
           <p class="text-[14px] text-ink-2">

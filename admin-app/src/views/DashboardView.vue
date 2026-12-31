@@ -187,18 +187,20 @@ function onCloseDetail() {
 
 <template>
   <div class="space-y-5">
-    <!-- Greeting + Live Status Indicator (I6) -->
+    <!-- Greeting + Live Status Indicator -->
     <div class="px-0.5 flex flex-wrap items-end justify-between gap-2">
       <div>
-        <h2 class="text-[24px] sm:text-[28px] font-semibold tracking-[-0.035em] text-ink leading-tight">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-ink-3 font-medium">
+          {{ formatDay(now) }}
+        </p>
+        <h2 class="font-display text-[30px] sm:text-[36px] font-semibold tracking-[-0.015em] text-ink leading-[1.08] mt-0.5">
           {{ greeting }}, {{ firstName }}
         </h2>
-        <p class="text-[13.5px] text-ink-2 mt-0.5">{{ formatDay(now) }}</p>
       </div>
-      <div class="inline-flex items-center gap-2 text-[12px] text-ink-3 tabular-nums">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-line text-[11.5px] text-ink-2 tabular-nums">
         <span class="relative flex h-2 w-2" aria-hidden="true">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-success-500 opacity-55" />
-          <span class="relative inline-flex rounded-full h-2 w-2 bg-success-500" />
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-yellow opacity-60" />
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-success-500 dark:bg-accent-yellow" />
         </span>
         <span>{{ lastUpdatedText }}</span>
       </div>
@@ -212,19 +214,23 @@ function onCloseDetail() {
       {{ recordsError }}
     </div>
 
-    <!-- D1: Obsidian Executive Hero with SVG Ring Gauge -->
-    <section class="card-hero p-6 space-y-5">
+    <!-- Executive Attendance Monolith with Luminous Ring Gauge -->
+    <section class="card-hero p-6 sm:p-7 space-y-5 relative overflow-hidden">
+      <div
+        aria-hidden="true"
+        class="pointer-events-none absolute top-0 inset-x-0 atelier-divider opacity-80"
+      />
       <div class="flex items-center justify-between gap-5">
         <div class="space-y-1.5 min-w-0">
-          <p class="text-[12.5px] text-white/70">Present today</p>
-          <p class="text-[42px] sm:text-[46px] font-light tracking-[-0.045em] leading-none tabular-nums">
-            {{ presentCount }}<span class="text-white/35 text-[26px] sm:text-[28px]"> / {{ scheduledCount }}</span>
+          <p class="text-[11px] uppercase tracking-[0.18em] text-white/60 font-medium">Present today</p>
+          <p class="text-[44px] sm:text-[48px] font-light tracking-[-0.045em] leading-none tabular-nums">
+            {{ presentCount }}<span class="text-white/32 text-[26px] sm:text-[28px]"> / {{ scheduledCount }}</span>
           </p>
           <button
             v-if="pendingCount > 0"
             type="button"
             @click="router.push('/review')"
-            class="mt-2 inline-flex items-center gap-1.5 px-3 min-h-[32px] rounded-full bg-accent-yellow/18 text-accent-yellow text-[12px] font-medium hover:bg-accent-yellow/28 active:scale-95 transition"
+            class="mt-2 inline-flex items-center gap-1.5 px-3 min-h-[32px] rounded-full bg-accent-yellow/18 border border-accent-yellow/25 text-accent-yellow text-[12px] font-semibold hover:bg-accent-yellow/28 active:scale-95 transition"
           >
             <Flag class="w-3.5 h-3.5" />
             {{ pendingCount }} to review
@@ -240,7 +246,7 @@ function onCloseDetail() {
           :aria-valuenow="presentPct"
           :aria-label="`${presentPct}% present today`"
         >
-          <svg class="w-24 h-24 -rotate-90" viewBox="0 0 92 92">
+          <svg class="w-24 h-24 -rotate-90 drop-shadow-[0_0_10px_rgba(253,224,71,0.32)]" viewBox="0 0 92 92">
             <circle
               cx="46"
               cy="46"
@@ -259,7 +265,7 @@ function onCloseDetail() {
               fill="none"
               :stroke-dasharray="ringCircumference"
               :stroke-dashoffset="ringOffset"
-              class="transition-all duration-700"
+              style="transition: stroke-dashoffset 700ms cubic-bezier(0.22, 1, 0.36, 1)"
             />
           </svg>
           <span class="absolute text-[18px] font-semibold tabular-nums text-accent-yellow">{{ presentPct }}%</span>

@@ -58,16 +58,16 @@ async function onCapture(canvas) {
     <main class="flex-1 w-full max-w-sm mx-auto px-6 py-8 flex flex-col justify-center gap-8">
       <div class="text-center space-y-4">
         <div
-          class="mx-auto h-17 w-17 rounded-[22px] bg-hero text-emerald-200 flex items-center justify-center shadow-3 relative overflow-hidden"
+          class="mx-auto h-17 w-17 rounded-[22px] bg-hero border border-accent-yellow/30 text-accent-yellow flex items-center justify-center shadow-3 relative overflow-hidden"
         >
           <div
             class="absolute inset-0 opacity-50"
-            style="background: radial-gradient(circle at 80% 15%, #0E5348 0%, transparent 65%)"
+            style="background: radial-gradient(circle at 50% 18%, rgb(250 204 21 / 0.45) 0%, transparent 68%)"
           />
-          <ScanFace class="w-8 h-8 relative" :stroke-width="1.5" />
+          <ScanFace class="w-8 h-8 relative" :stroke-width="1.6" />
         </div>
         <div class="space-y-1.5">
-          <h2 class="text-[26px] font-semibold tracking-[-0.035em] text-ink">One quick selfie.</h2>
+          <h2 class="font-display text-[34px] font-semibold tracking-[-0.015em] text-ink leading-tight">One quick selfie.</h2>
           <p class="text-[14.5px] text-ink-2 max-w-xs mx-auto leading-relaxed">
             Just once, so future check-ins know it's you in seconds.
           </p>

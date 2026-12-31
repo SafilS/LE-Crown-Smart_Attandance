@@ -170,10 +170,10 @@ async function signOut() {
           :aria-current="route.name === item.name ? 'page' : undefined"
           @click="drawerOpen = false"
           :class="[
-            'flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[14px] transition-colors duration-150',
+            'flex items-center gap-3 px-3 min-h-[44px] rounded-xl text-[14px] border-l-2 transition-colors duration-150',
             route.name === item.name
-              ? 'bg-recessed text-ink dark:text-accent-yellow font-semibold'
-              : 'text-ink-2 font-medium hover:bg-recessed/55 hover:text-ink',
+              ? 'bg-recessed border-brand-500 dark:border-accent-yellow text-ink dark:text-accent-yellow font-semibold'
+              : 'border-transparent text-ink-2 font-medium hover:bg-recessed/55 hover:text-ink',
           ]"
         >
           <component
@@ -216,7 +216,7 @@ async function signOut() {
         </button>
 
         <div class="flex items-center gap-2.5 px-2.5 py-2 rounded-2xl bg-recessed">
-          <div class="h-8 w-8 rounded-full bg-hero text-accent-yellow flex items-center justify-center text-[12px] font-medium shrink-0">
+          <div class="h-8 w-8 rounded-full bg-hero border border-accent-yellow/30 text-accent-yellow flex items-center justify-center text-[12px] font-semibold shrink-0">
             {{ (auth.user?.name || 'A').charAt(0).toUpperCase() }}
           </div>
           <div class="min-w-0 flex-1">
@@ -247,7 +247,7 @@ async function signOut() {
           >
             <Menu class="w-5 h-5" :stroke-width="1.75" />
           </button>
-          <h1 class="text-[18px] lg:text-[20px] font-semibold tracking-[-0.025em] text-ink truncate flex-1">
+          <h1 class="font-display text-[26px] lg:text-[28px] font-semibold tracking-[-0.01em] text-ink truncate flex-1 leading-none">
             {{ route.meta.title || 'Admin' }}
           </h1>
 
@@ -276,7 +276,7 @@ async function signOut() {
         </div>
       </header>
 
-      <main class="flex-1 px-4 lg:px-6 pt-1 pb-26 lg:pb-8 overflow-x-hidden space-y-4">
+      <main class="flex-1 px-4 lg:px-6 pt-1 pb-28 lg:pb-8 overflow-x-hidden space-y-4">
         <div class="lg:hidden">
           <InstallBanner subtitle="One tap from your phone whenever you need it." />
         </div>
@@ -291,47 +291,51 @@ async function signOut() {
       </main>
     </div>
 
-    <!-- Bottom Tab Bar (mobile) -->
-    <nav
-      aria-label="Primary"
-      class="fixed bottom-0 inset-x-0 z-30 bg-surface/90 backdrop-blur-xl border-t border-line shadow-[0_-4px_24px_rgba(0,0,0,0.05)] safe-bottom lg:hidden"
-    >
-      <div class="grid grid-cols-5 h-[64px] px-1">
+    <!-- Floating Glassmorphic Capsule Bottom Tab Bar (mobile) -->
+    <div class="fixed bottom-0 inset-x-0 z-30 pointer-events-none safe-bottom px-3 pb-3 lg:hidden">
+      <nav
+        aria-label="Primary"
+        class="pointer-events-auto nav-capsule rounded-[26px] grid grid-cols-5 h-[64px] px-1 items-center"
+      >
         <router-link
           v-for="tab in bottomTabs"
           :key="tab.name"
           :to="tab.to"
           :aria-current="route.name === tab.name ? 'page' : undefined"
           :class="[
-            'flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-medium relative transition active:scale-95',
-            route.name === tab.name ? 'text-brand-500 dark:text-accent-yellow font-semibold' : 'text-ink-3 hover:text-ink',
+            'flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-[18px] text-[10.5px] font-medium relative transition-[background-color,border-color,color,transform] duration-200 active:scale-95',
+            route.name === tab.name
+              ? 'bg-hero text-accent-yellow border border-accent-yellow/25 dark:bg-accent-yellow/14 dark:border-accent-yellow/30 font-semibold'
+              : 'text-ink-3 hover:text-ink',
           ]"
         >
           <span class="relative flex items-center justify-center">
-            <component :is="tab.icon" class="w-[20px] h-[20px]" :stroke-width="route.name === tab.name ? 2 : 1.75" />
+            <component :is="tab.icon" class="w-[19px] h-[19px]" :stroke-width="route.name === tab.name ? 2.1 : 1.7" />
             <span
               v-if="tab.badge > 0"
-              class="absolute -top-1 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-warn-500 text-white text-[10px] font-semibold flex items-center justify-center ring-2 ring-surface tabular-nums"
+              class="absolute -top-1 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-accent-yellow text-[#090A0C] text-[10px] font-bold flex items-center justify-center ring-2 ring-surface tabular-nums"
             >
               {{ tab.badge > 99 ? '99+' : tab.badge }}
             </span>
           </span>
-          <span class="truncate max-w-full px-0.5">{{ tab.label }}</span>
+          <span class="truncate max-w-full px-0.5 leading-none">{{ tab.label }}</span>
         </router-link>
 
         <button
           type="button"
           @click="drawerOpen = true"
           :class="[
-            'flex flex-col items-center justify-center gap-1 min-h-[44px] text-[11px] font-medium relative transition active:scale-95',
-            isMoreActive ? 'text-brand-500 dark:text-accent-yellow font-semibold' : 'text-ink-3 hover:text-ink',
+            'flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-[18px] text-[10.5px] font-medium relative transition-[background-color,border-color,color,transform] duration-200 active:scale-95',
+            isMoreActive
+              ? 'bg-hero text-accent-yellow border border-accent-yellow/25 dark:bg-accent-yellow/14 dark:border-accent-yellow/30 font-semibold'
+              : 'text-ink-3 hover:text-ink',
           ]"
         >
-          <MoreHorizontal class="w-[20px] h-[20px]" :stroke-width="isMoreActive ? 2 : 1.75" />
-          <span>More</span>
+          <MoreHorizontal class="w-[19px] h-[19px]" :stroke-width="isMoreActive ? 2.1 : 1.7" />
+          <span class="leading-none">More</span>
         </button>
-      </div>
-    </nav>
+      </nav>
+    </div>
 
     <!-- Command Palette (N7) -->
     <BaseModal

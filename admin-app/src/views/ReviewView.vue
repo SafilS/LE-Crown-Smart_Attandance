@@ -115,7 +115,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
         @click="activeReason = 'all'"
         :class="[
           'shrink-0 px-4 min-h-[40px] rounded-full text-[12.5px] font-medium transition active:scale-95',
-          activeReason === 'all' ? 'bg-ink text-canvas' : 'bg-surface border border-line text-ink-2 hover:text-ink',
+          activeReason === 'all'
+            ? 'bg-hero text-accent-yellow border border-accent-yellow/25'
+            : 'bg-surface border border-line text-ink-2 hover:text-ink',
         ]"
       >
         All ({{ admin.pendingReviews.length }})
@@ -127,7 +129,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown));
         @click="activeReason = reason"
         :class="[
           'shrink-0 px-4 min-h-[40px] rounded-full text-[12.5px] font-medium transition active:scale-95',
-          activeReason === reason ? 'bg-ink text-canvas' : 'bg-surface border border-line text-ink-2 hover:text-ink',
+          activeReason === reason
+            ? 'bg-hero text-accent-yellow border border-accent-yellow/25'
+            : 'bg-surface border border-line text-ink-2 hover:text-ink',
         ]"
       >
         {{ flagReasonLabel(reason) }}

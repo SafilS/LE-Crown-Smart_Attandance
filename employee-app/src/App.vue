@@ -170,7 +170,7 @@ onBeforeUnmount(() => {
 
     <!-- Main app -->
     <template v-else>
-      <div :class="['flex-1 flex flex-col', showBottomNav ? 'pb-20' : '']">
+      <div :class="['flex-1 flex flex-col', showBottomNav ? 'pb-28' : '']">
         <router-view v-slot="{ Component }">
           <Transition name="page" mode="out-in">
             <component :is="Component" />
@@ -178,32 +178,36 @@ onBeforeUnmount(() => {
         </router-view>
       </div>
 
-      <!-- 3-Tab Bottom Navigation Bar -->
-      <nav
+      <!-- Floating Glassmorphic Capsule Bottom Navigation -->
+      <div
         v-if="showBottomNav"
-        aria-label="Primary"
-        class="fixed bottom-0 inset-x-0 z-30 bg-surface/90 backdrop-blur-xl border-t border-line safe-bottom"
+        class="fixed bottom-0 inset-x-0 z-30 pointer-events-none safe-bottom px-4 pb-3"
       >
-        <div class="max-w-md mx-auto grid grid-cols-3 h-[64px] px-2">
+        <nav
+          aria-label="Primary"
+          class="pointer-events-auto max-w-sm mx-auto nav-capsule rounded-[26px] grid grid-cols-3 h-[64px] px-1.5 items-center"
+        >
           <router-link
             v-for="tab in tabs"
             :key="tab.name"
             :to="tab.to"
             :aria-current="route.name === tab.name ? 'page' : undefined"
             :class="[
-              'flex flex-col items-center justify-center gap-1 min-h-[44px] rounded-xl text-[11.5px] font-medium transition active:scale-95',
-              route.name === tab.name ? 'text-brand-500 dark:text-accent-yellow font-semibold' : 'text-ink-3 hover:text-ink',
+              'relative flex flex-col items-center justify-center gap-1 min-h-[48px] rounded-[20px] text-[11px] font-medium transition-[background-color,border-color,color,transform] duration-200 active:scale-95',
+              route.name === tab.name
+                ? 'bg-hero text-accent-yellow border border-accent-yellow/25 dark:bg-accent-yellow/14 dark:border-accent-yellow/30 font-semibold'
+                : 'text-ink-3 hover:text-ink',
             ]"
           >
             <component
               :is="tab.icon"
-              class="w-[20px] h-[20px]"
-              :stroke-width="route.name === tab.name ? 2 : 1.75"
+              class="w-[19px] h-[19px]"
+              :stroke-width="route.name === tab.name ? 2.1 : 1.7"
             />
-            <span>{{ tab.label }}</span>
+            <span class="leading-none">{{ tab.label }}</span>
           </router-link>
-        </div>
-      </nav>
+        </nav>
+      </div>
     </template>
 
     <ConfirmSheet />

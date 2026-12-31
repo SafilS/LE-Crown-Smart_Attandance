@@ -46,7 +46,7 @@ defineProps({
     </div>
 
     <div class="space-y-1.5">
-      <h2 class="text-[19px] font-semibold tracking-[-0.025em] text-ink">{{ title }}</h2>
+      <h2 class="font-display text-[24px] font-semibold tracking-[-0.01em] text-ink">{{ title }}</h2>
       <p v-if="message" class="text-[14px] text-ink-2 max-w-xs mx-auto leading-relaxed">
         {{ message }}
       </p>

@@ -74,7 +74,7 @@ onBeforeUnmount(() => {
     <Transition name="sheet" appear>
       <div
         v-if="open"
-        class="fixed inset-0 z-50 bg-black/48 backdrop-blur-[3px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+        class="fixed inset-0 z-50 bg-black/68 backdrop-blur-md flex items-end sm:items-center justify-center p-0 sm:p-4"
         @click="closeOnBackdrop && emit('close')"
       >
         <div
@@ -85,13 +85,13 @@ onBeforeUnmount(() => {
           :aria-label="!labelledBy ? ariaLabel : undefined"
           tabindex="-1"
           :class="[
-            'sheet-panel bg-surface border border-line rounded-t-[28px] sm:rounded-3xl w-full max-h-[92dvh] flex flex-col shadow-[0_28px_64px_-16px_rgba(0,0,0,0.36)] overflow-hidden outline-none',
+            'sheet-panel bg-surface border border-line dark:border-white/10 rounded-t-[28px] sm:rounded-3xl w-full max-h-[92dvh] flex flex-col shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_32px_72px_-16px_rgba(0,0,0,0.62)] overflow-hidden outline-none',
             maxWidthClass,
           ]"
           @click.stop
         >
           <div class="flex justify-center pt-2.5 pb-1 sm:hidden shrink-0" aria-hidden="true">
-            <div class="w-9 h-1 rounded-full bg-ink/15" />
+            <div class="w-10 h-1 rounded-full bg-ink/20 dark:bg-accent-yellow/35" />
           </div>
           <slot />
         </div>

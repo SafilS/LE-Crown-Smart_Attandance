@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surfaces */
-  --color-canvas: #F7F7F5;
-  --color-surface: #FFFFFF;
-  --color-recessed: #F1F0EC;
-  --color-line: rgb(17 19 21 / 0.06);
-  --color-hero: #111315;
+  /* Light Mode — Warm Travertine Stone */
+  --color-canvas: #F6F4EF;
+  --color-surface: #FFFEFA;
+  --color-recessed: #ECE9E0;
+  --color-line: rgb(17 19 21 / 0.08);
+  --color-hero: #0D0F12;
 
-  /* Ink (WCAG AA compliant on #FFFFFF and #F7F7F5) */
+  /* Ink (WCAG AA compliant on Travertine) */
   --color-ink: #111315;
-  --color-ink-2: #555A63;
-  --color-ink-3: #6B7079;
+  --color-ink-2: #52565E;
+  --color-ink-3: #6D717A;
 
   /* Brand */
   --color-brand-50: #ECF6F4;
   --color-brand-500: #0E5348;
   --color-brand-600: #0A3F36;
 
-  /* Bright Yellow Accent (high-contrast on dark/obsidian surfaces) */
+  /* Bright Yellow Architectural Accent (high-contrast on obsidian surfaces) */
   --color-accent-yellow: #FDE047;
   --color-accent-yellow-strong: #FACC15;
 
@@ -40,15 +40,16 @@
   --color-info-700: #1D4ED8;
 
   /* Shape & Depth */
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
+  --radius-md: 0.9rem;
+  --radius-lg: 1.35rem;
+  --radius-xl: 1.85rem;
   --shadow-1: 0 1px 2px rgb(17 19 21 / 0.04);
-  --shadow-2: 0 1px 2px rgb(17 19 21 / 0.03), 0 12px 32px -12px rgb(17 19 21 / 0.09);
-  --shadow-3: 0 20px 44px -18px rgb(17 19 21 / 0.42);
+  --shadow-2: 0 1px 2px rgb(17 19 21 / 0.04), 0 14px 36px -14px rgb(17 19 21 / 0.11);
+  --shadow-3: 0 24px 52px -18px rgb(0 0 0 / 0.56);
 
   /* Typography */
   --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --text-xs: 11.5px;
   --text-sm: 13px;
   --text-base: 15px;
@@ -61,41 +62,41 @@
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark theme token overrides */
+/* Dark Mode — Deep Showroom Obsidian (default) */
 html.dark {
-  --color-canvas: #0C0E10;
-  --color-surface: #15181B;
-  --color-recessed: #1E2227;
+  --color-canvas: #090A0C;
+  --color-surface: #111317;
+  --color-recessed: #181B21;
   --color-line: rgb(255 255 255 / 0.08);
-  --color-hero: #161A1E;
+  --color-hero: #0E1014;
 
-  --color-ink: #F2F3F4;
-  --color-ink-2: #B0B6C0;
-  --color-ink-3: #8D94A0;
+  --color-ink: #F5F5F2;
+  --color-ink-2: #A6ACB8;
+  --color-ink-3: #7E8594;
 
-  --color-brand-50: rgb(29 138 120 / 0.22);
+  --color-brand-50: rgb(253 224 71 / 0.14);
   --color-brand-500: #1D8A78;
   --color-brand-600: #167262;
 
-  --color-success-50: rgb(16 185 129 / 0.16);
+  --color-success-50: rgb(16 185 129 / 0.15);
   --color-success-500: #34D399;
   --color-success-700: #6EE7B7;
 
-  --color-warn-50: rgb(245 158 11 / 0.16);
-  --color-warn-500: #FBBF24;
-  --color-warn-700: #FCD34D;
+  --color-warn-50: rgb(253 224 71 / 0.13);
+  --color-warn-500: #FACC15;
+  --color-warn-700: #FDE047;
 
-  --color-danger-50: rgb(244 63 94 / 0.16);
+  --color-danger-50: rgb(244 63 94 / 0.15);
   --color-danger-500: #FB7185;
   --color-danger-700: #FDA4AF;
 
-  --color-info-50: rgb(59 130 246 / 0.16);
+  --color-info-50: rgb(59 130 246 / 0.15);
   --color-info-500: #60A5FA;
   --color-info-700: #93C5FD;
 
-  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.35);
-  --shadow-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 14px 34px -14px rgb(0 0 0 / 0.55);
-  --shadow-3: 0 22px 48px -18px rgb(0 0 0 / 0.72);
+  --shadow-1: 0 1px 2px rgb(0 0 0 / 0.45);
+  --shadow-2: 0 1px 2px rgb(0 0 0 / 0.35), 0 18px 42px -18px rgb(0 0 0 / 0.68);
+  --shadow-3: 0 28px 60px -18px rgb(0 0 0 / 0.82);
   color-scheme: dark;
 }
 
@@ -113,12 +114,16 @@ html.dark {
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
     letter-spacing: -0.011em;
-    transition: background-color 220ms var(--ease-apple), color 220ms var(--ease-apple);
+    transition: background-color 260ms var(--ease-apple), color 260ms var(--ease-apple);
   }
   input,
   select,
   textarea {
     font-size: 16px;
+  }
+  select option {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
   }
   @media (min-width: 640px) {
     input,
@@ -130,10 +135,14 @@ html.dark {
   button,
   a {
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
   :focus-visible {
     outline: 2px solid var(--color-brand-500);
     outline-offset: 2px;
+  }
+  html.dark :focus-visible {
+    outline-color: var(--color-accent-yellow);
   }
   input:focus-visible,
   select:focus-visible,
@@ -143,26 +152,55 @@ html.dark {
 }
 
 @layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  .atelier-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgb(253 224 71 / 0.45), transparent);
+  }
+
   .card-surface {
     background-color: var(--color-surface);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-2);
   }
+  html.dark .card-surface {
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), var(--shadow-2);
+  }
+
   .card-hero {
     background:
-      radial-gradient(120% 90% at 96% -4%, rgb(253 224 71 / 0.16) 0%, rgb(253 224 71 / 0) 54%),
-      radial-gradient(95% 80% at 8% 108%, rgb(14 83 72 / 0.34) 0%, rgb(14 83 72 / 0) 56%),
+      radial-gradient(115% 88% at 92% -6%, rgb(253 224 71 / 0.16) 0%, rgb(253 224 71 / 0) 56%),
+      radial-gradient(90% 78% at 6% 108%, rgb(14 83 72 / 0.30) 0%, rgb(14 83 72 / 0) 58%),
       var(--color-hero);
-    border: 1px solid rgb(255 255 255 / 0.08);
+    border: 1px solid rgb(253 224 71 / 0.16);
     border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-3);
+    box-shadow: inset 0 1px 0 rgb(253 224 71 / 0.22), var(--shadow-3);
     color: #FFFFFF;
   }
+
+  .nav-capsule {
+    background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border: 1px solid var(--color-line);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 18px 40px -14px rgb(0 0 0 / 0.28);
+  }
+  html.dark .nav-capsule {
+    background-color: rgb(17 19 23 / 0.86);
+    border: 1px solid rgb(253 224 71 / 0.14);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 22px 46px -14px rgb(0 0 0 / 0.78);
+  }
+
   .input-lux {
     width: 100%;
-    padding: 0.78rem 0.95rem;
-    min-height: 44px;
+    padding: 0.8rem 0.98rem;
+    min-height: 46px;
     border-radius: var(--radius-md);
     background-color: var(--color-recessed);
     border: 1px solid transparent;
@@ -180,47 +218,63 @@ html.dark {
     border-color: var(--color-brand-500);
     box-shadow: 0 0 0 4px rgb(14 83 72 / 0.14);
   }
+  html.dark .input-lux:focus {
+    border-color: rgb(253 224 71 / 0.65);
+    box-shadow: 0 0 0 4px rgb(253 224 71 / 0.12);
+  }
+
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 44px;
+    min-height: 46px;
     border-radius: var(--radius-md);
-    background-color: var(--color-brand-500);
-    color: #FFFFFF;
-    font-weight: 500;
+    background-color: #111315;
+    color: var(--color-accent-yellow);
+    font-weight: 600;
     letter-spacing: -0.01em;
-    box-shadow: 0 8px 22px -10px rgb(14 83 72 / 0.52);
-    transition: background-color 200ms var(--ease-apple), transform 160ms var(--ease-apple), opacity 200ms var(--ease-apple);
+    box-shadow: 0 10px 24px -12px rgb(17 19 21 / 0.5);
+    transition: background-color 200ms var(--ease-apple), transform 160ms var(--ease-apple), opacity 200ms var(--ease-apple), box-shadow 200ms var(--ease-apple);
   }
   .btn-primary:hover:not(:disabled) {
-    background-color: var(--color-brand-600);
+    background-color: #20242A;
+  }
+  html.dark .btn-primary {
+    background-color: var(--color-accent-yellow);
+    color: #090A0C;
+    box-shadow: 0 12px 28px -12px rgb(253 224 71 / 0.45);
+  }
+  html.dark .btn-primary:hover:not(:disabled) {
+    background-color: var(--color-accent-yellow-strong);
   }
   .btn-primary:active:not(:disabled) {
     transform: scale(0.985);
   }
+
   .btn-obsidian {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 44px;
+    min-height: 46px;
     border-radius: var(--radius-md);
     background-color: #111315;
     color: var(--color-accent-yellow);
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: -0.01em;
-    box-shadow: 0 8px 22px -12px rgb(17 19 21 / 0.44);
-    transition: background-color 200ms var(--ease-apple), transform 160ms var(--ease-apple), opacity 200ms var(--ease-apple);
+    box-shadow: 0 10px 24px -12px rgb(17 19 21 / 0.48);
+    transition: background-color 200ms var(--ease-apple), transform 160ms var(--ease-apple), opacity 200ms var(--ease-apple), border-color 200ms var(--ease-apple);
   }
   html.dark .btn-obsidian {
-    background-color: #1E2227;
+    background-color: #181B21;
     color: var(--color-accent-yellow);
     border: 1px solid rgb(253 224 71 / 0.28);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 28px -14px rgb(0 0 0 / 0.7);
   }
   html.dark .btn-obsidian:hover:not(:disabled) {
-    background-color: #272C33;
+    background-color: #22262E;
+    border-color: rgb(253 224 71 / 0.45);
   }
   .btn-obsidian:hover:not(:disabled) {
     background-color: #23272D;
@@ -228,6 +282,7 @@ html.dark {
   .btn-obsidian:active:not(:disabled) {
     transform: scale(0.985);
   }
+
   .btn-ghost {
     display: inline-flex;
     align-items: center;
@@ -245,11 +300,12 @@ html.dark {
     filter: brightness(0.96);
   }
   html.dark .btn-ghost:hover:not(:disabled) {
-    filter: brightness(1.15);
+    filter: brightness(1.16);
   }
   .btn-ghost:active:not(:disabled) {
     transform: scale(0.985);
   }
+
   .btn-danger {
     display: inline-flex;
     align-items: center;
@@ -275,7 +331,7 @@ html.dark {
   background: linear-gradient(
     90deg,
     var(--color-recessed) 25%,
-    color-mix(in srgb, var(--color-recessed) 65%, var(--color-surface)) 50%,
+    color-mix(in srgb, var(--color-recessed) 60%, var(--color-surface)) 50%,
     var(--color-recessed) 75%
   );
   background-size: 200% 100%;

@@ -159,7 +159,7 @@ const monthShortFmt = new Intl.DateTimeFormat('en-IN', { month: 'short' });
   <div class="min-h-screen bg-canvas flex flex-col safe-top">
     <main class="flex-1 w-full max-w-md mx-auto px-5 pt-7 pb-8 space-y-4">
       <div class="flex items-center justify-between gap-3 px-0.5">
-        <h1 class="text-[26px] font-semibold tracking-[-0.035em] text-ink">History</h1>
+        <h1 class="font-display text-[32px] font-semibold tracking-[-0.01em] text-ink leading-none">History</h1>
         <SegmentedControl
           v-model="viewMode"
           aria-label="History view"

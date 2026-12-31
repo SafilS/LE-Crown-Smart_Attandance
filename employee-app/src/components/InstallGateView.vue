@@ -65,7 +65,7 @@ async function copyLink() {
         </div>
         <div class="h-px w-16 mx-auto bg-gradient-to-r from-transparent via-accent-yellow/60 to-transparent" />
         <div class="space-y-2 pt-1">
-          <h1 class="text-[24px] font-semibold tracking-[-0.03em] text-white leading-snug">
+          <h1 class="font-display text-[32px] font-semibold tracking-[-0.01em] text-white leading-[1.12]">
             Install our app to continue
           </h1>
           <p class="text-[14px] text-white/65 leading-relaxed">

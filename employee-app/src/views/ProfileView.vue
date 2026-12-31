@@ -21,11 +21,11 @@ const themeOptions = [
 <template>
   <div class="min-h-screen bg-canvas flex flex-col safe-top">
     <main class="flex-1 w-full max-w-md mx-auto px-5 pt-7 pb-8 space-y-5">
-      <h1 class="text-[26px] font-semibold tracking-[-0.035em] text-ink px-0.5">Profile</h1>
+      <h1 class="font-display text-[32px] font-semibold tracking-[-0.01em] text-ink leading-none px-0.5">Profile</h1>
 
       <!-- Identity Card -->
       <section class="card-surface p-5 flex items-center gap-4">
-        <div class="h-16 w-16 rounded-2xl bg-hero text-white flex items-center justify-center text-[20px] font-semibold shrink-0 overflow-hidden">
+        <div class="h-16 w-16 rounded-2xl bg-hero border border-accent-yellow/30 text-accent-yellow flex items-center justify-center text-[20px] font-semibold shrink-0 overflow-hidden shadow-[0_10px_24px_-12px_rgba(253,224,71,0.3)]">
           <img
             v-if="auth.user?.faceUrl"
             :src="auth.user.faceUrl"
@@ -46,7 +46,7 @@ const themeOptions = [
       <!-- Account Details -->
       <section class="card-surface px-5 py-1 divide-y divide-line text-[14px]">
         <div class="py-3.5 flex items-center gap-3">
-          <ScanFace class="w-4.5 h-4.5 text-brand-500 shrink-0" :stroke-width="1.75" />
+          <ScanFace class="w-4.5 h-4.5 text-brand-500 dark:text-accent-yellow shrink-0" :stroke-width="1.75" />
           <span class="text-ink-2 flex-1">Face verification</span>
           <span class="font-medium text-ink">{{ auth.user?.faceEnrolled ? 'Enrolled' : 'Pending' }}</span>
         </div>
@@ -64,7 +64,7 @@ const themeOptions = [
         </div>
 
         <div v-if="hasWageRates(auth.user)" class="py-3.5 flex items-center gap-3">
-          <IndianRupee class="w-4.5 h-4.5 text-success-700 shrink-0" :stroke-width="1.75" />
+          <IndianRupee class="w-4.5 h-4.5 text-success-700 dark:text-accent-yellow shrink-0" :stroke-width="1.75" />
           <span class="text-ink-2 flex-1">Daily rate</span>
           <span class="font-medium text-ink tabular-nums">{{ formatCurrency(auth.user.dailyWage) }}/day</span>
         </div>
@@ -93,7 +93,8 @@ const themeOptions = [
         Sign out
       </button>
 
-      <p class="text-[11.5px] text-ink-3 text-center pb-2">LE-Crown Interiors · v1.0</p>
+      <div class="w-16 mx-auto atelier-divider" />
+      <p class="text-[11px] uppercase tracking-[0.2em] text-ink-3 text-center pb-2">LE-Crown Interiors · v1.0</p>
     </main>
   </div>
 </template>

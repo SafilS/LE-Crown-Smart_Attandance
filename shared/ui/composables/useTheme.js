@@ -1,8 +1,8 @@
 import { ref, computed } from 'vue';
 
 const STORAGE_KEY = 'sa_theme';
-const preference = ref('system');
-const systemDark = ref(false);
+const preference = ref('dark');
+const systemDark = ref(true);
 let initialised = false;
 
 function applyTheme() {
@@ -11,7 +11,7 @@ function applyTheme() {
     preference.value === 'dark' || (preference.value === 'system' && systemDark.value);
   document.documentElement.classList.toggle('dark', dark);
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', dark ? '#0C0E10' : '#F7F7F5');
+  if (meta) meta.setAttribute('content', dark ? '#090A0C' : '#F6F4EF');
 }
 
 export function initTheme() {
@@ -21,9 +21,11 @@ export function initTheme() {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark' || saved === 'system') {
       preference.value = saved;
+    } else {
+      preference.value = 'dark';
     }
   } catch {
-    // ignore storage errors
+    preference.value = 'dark';
   }
   const mq = window.matchMedia('(prefers-color-scheme: dark)');
   systemDark.value = mq.matches;
